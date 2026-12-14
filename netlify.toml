@@ -4,3 +4,9 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Pre-launch: keeps search engines from indexing the unfinished site. REMOVE THIS BLOCK AT LAUNCH.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

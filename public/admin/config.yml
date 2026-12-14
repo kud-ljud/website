@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: OWNER/kud-ljud # TODO: replace OWNER with the GitHub user/org that holds this repo
+  repo: kud-ljud/website # GitHub organisation/repo
   branch: main
   # base_url: https://YOUR-AUTH-WORKER.workers.dev # TODO: see README "Logging in" (OAuth proxy)
 

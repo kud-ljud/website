@@ -30,10 +30,11 @@ Everything under `content/` carries sample data (`primer-predstave*`, "Primer fi
 
 ## Setup checklist
 
-1. **Create the GitHub repo** `kud-ljud` and push this folder to it.
-2. **Edit `public/admin/config.yml`**: replace `OWNER/kud-ljud` with the real `owner/repo`.
+1. **Create the GitHub repo** `website` in the `kud-ljud` organisation and push this folder to it.
+2. **Check `public/admin/config.yml`**: `repo:` must be `kud-ljud/website` (change it if the repo moves or is renamed).
 3. **Netlify**: *Add new site → Import from Git*, pick the repo. The settings come from `netlify.toml`.
 4. **Logging in** (see below), then open `https://<your-site>/admin/`.
+5. **At launch**: delete the `noindex` header block at the end of `netlify.toml`, or search engines will never list the site.
 
 ### Logging in
 
