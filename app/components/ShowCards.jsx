@@ -6,7 +6,7 @@ import s from "./ShowCards.module.css";
 const TILTS = [-1.5, 1.2, -0.5]; // photos take turns at a slight angle
 
 export default function ShowCards({ shows, lang }) {
-  const href = (show) => `/${lang}/${paths[lang].projects}/${show.slug}/`;
+  const href = (show) => `/${lang}/${paths[lang][show.type]}/${show.slug}/`;
   return (
     <ul className={s.cards}>
       {shows.map((show, i) => (

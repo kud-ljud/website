@@ -24,7 +24,7 @@ export default function Events({ events, mode, buildNow, limit, heading, showTit
     <ul className={compact ? `${s.list} ${s.compact}` : s.list}>
       {list.slice(0, limit).map((e, i) => (
         <li key={e.slug + e.start} className={mode === "past" ? `${s.item} ${s.past}` : s.item}>
-          {showTitle && <Link className={s.title} href={`/${lang}/${paths[lang].projects}/${e.slug}/`}>{e.title}</Link>}
+          {showTitle && <Link className={s.title} href={`/${lang}/${paths[lang][e.type]}/${e.slug}/`}>{e.title}</Link>}
           <time className={s.tape} dateTime={e.start} style={{ "--r": i % 2 ? "0.8deg" : "-1deg" }}>
             {dateTape(e.start, lang)}
           </time>

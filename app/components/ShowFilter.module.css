@@ -1,0 +1,22 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin: 1rem 0;
+}
+
+.filter {
+  font-family: var(--type);
+  font-size: .9rem;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--ink);
+  padding: .25rem .8rem;
+  cursor: pointer;
+}
+
+.filter:hover,
+.filter[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}

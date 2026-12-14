@@ -2,7 +2,7 @@ import { Caveat_Brush, Special_Elite } from "next/font/google";
 import Link from "next/link";
 import LangSwitch from "../components/LangSwitch.jsx";
 import { site } from "../../lib/content.js";
-import { LANGS, dict, paths } from "../../lib/i18n.js";
+import { LANGS, SHOW_TYPES, dict, paths } from "../../lib/i18n.js";
 import "../globals.css";
 import s from "./layout.module.css";
 
@@ -28,7 +28,9 @@ export default async function RootLayout({ children, params }) {
             <img className={s.logo} src="/logo.png" alt={site.name} width="56" height="56" />
           </Link>
           <nav>
-            <Link className={s.navLink} href={`/${lang}/${paths[lang].projects}/`}>{t.projects.toLowerCase()}</Link>
+            {SHOW_TYPES.map((type) => (
+              <Link key={type} className={s.navLink} href={`/${lang}/${paths[lang][type]}/`}>{t[type].toLowerCase()}</Link>
+            ))}
             <Link className={s.navLink} href={`/${lang}/${paths[lang].calendar}/`}>{t.calendar.toLowerCase()}</Link>
             <Link className={s.navLink} href={`/${lang}/${paths[lang].contacts}/`}>{t.contacts.toLowerCase()}</Link>
             <LangSwitch lang={lang} />

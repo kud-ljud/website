@@ -4,6 +4,10 @@ backend:
   branch: main
   # base_url: https://YOUR-AUTH-WORKER.workers.dev # TODO: see README "Logging in" (OAuth proxy)
 
+# No preview pane: with two languages the right pane shows the English fields instead (Sveltia's generic preview doesn't look like the site anyway).
+editor:
+  preview: false
+
 media_folder: public/uploads
 public_folder: /uploads
 
@@ -16,8 +20,8 @@ i18n:
 
 collections:
   - name: shows
-    label: Projekti in predstave
-    label_singular: Projekt
+    label: Predstave, projekti, delavnice
+    label_singular: Vnos
     folder: content/shows
     create: true
     extension: md
@@ -26,6 +30,36 @@ collections:
     sortable_fields: [title]
     i18n: true
     fields:
+      - label: Kategorija
+        name: type
+        widget: select
+        default: projects
+        hint: "Določa, pod katerim zavihkom v meniju se prikaže."
+        options:
+          - { label: Predstava, value: performances }
+          - { label: Projekt, value: projects }
+          - { label: Delavnica, value: workshops }
+      # One field per category, since Sveltia can't change options by the chosen Kategorija. Values: CATEGORIES in lib/i18n.js.
+      - label: Podkategorije (predstava)
+        name: categories_performances
+        widget: select
+        multiple: true
+        required: false
+        hint: "Samo za predstave: na strani Predstave se prikažejo kot filtri."
+        options:
+          - { label: Novejše, value: recent }
+          - { label: Otroške, value: children }
+          - { label: Stari hiti, value: hits }
+          - { label: Pretekle, value: past }
+      - label: Podkategorije (delavnica)
+        name: categories_workshops
+        widget: select
+        multiple: true
+        required: false
+        hint: "Samo za delavnice: na strani Delavnice se prikažejo kot filtri."
+        options:
+          - { label: Aktualne, value: current }
+          - { label: Pretekle, value: past }
       - { label: Naslov, name: title, widget: string, i18n: true }
       - { label: Podnaslov, name: subtitle, widget: string, required: false, i18n: true }
       - { label: Glavna fotografija, name: cover, widget: image, required: false }
@@ -35,11 +69,11 @@ collections:
         name: people
         widget: list
         required: false
-        i18n: true
+        i18n: duplicate # people are added/removed in Slovenian only; English shows the same names and translates the role
         summary: "{{fields.name}} – {{fields.role}}"
         fields:
-          - { label: Ime, name: name, widget: string }
-          - { label: Vloga, name: role, widget: string, hint: "npr. mentor, ustvarjalec, igralec" }
+          - { label: Ime, name: name, widget: string, i18n: duplicate }
+          - { label: Vloga, name: role, widget: string, i18n: true, hint: "npr. mentor, ustvarjalec, igralec" }
       - { label: Ciljna skupina, name: target_group, widget: string, required: false, i18n: true }
       - { label: Brezplačen dogodek, name: free, widget: boolean, default: false }
       - { label: Cena, name: price, widget: string, required: false, i18n: true, hint: "Izpolnite, če dogodek ni brezplačen. npr. 8 € / 5 € za dijake" }
@@ -58,11 +92,11 @@ collections:
         name: links
         widget: list
         required: false
-        i18n: true
+        i18n: duplicate # same as people: links are added in Slovenian, English translates the text
         summary: "{{fields.label}}"
         fields:
-          - { label: Besedilo povezave, name: label, widget: string, hint: "npr. Video na YouTube" }
-          - { label: Naslov (URL), name: url, widget: string }
+          - { label: Besedilo povezave, name: label, widget: string, i18n: true, hint: "npr. Video na YouTube" }
+          - { label: Naslov (URL), name: url, widget: string, i18n: duplicate }
       - { label: PDF "Več o predstavi", name: pdf_more, widget: file, required: false, i18n: true }
       - { label: PDF tehnični rider, name: pdf_rider, widget: file, required: false, i18n: true }
 
@@ -79,7 +113,7 @@ collections:
       default: { field: start, direction: Descending }
     i18n: true
     fields:
-      - label: Projekt / predstava
+      - label: Predstava / projekt / delavnica
         name: show
         widget: relation
         collection: shows

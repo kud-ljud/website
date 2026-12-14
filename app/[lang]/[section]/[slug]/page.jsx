@@ -2,14 +2,15 @@ import Carousel from "../../../components/Carousel.jsx";
 import Events from "../../../components/Events.jsx";
 import Pin from "../../../components/Pin.jsx";
 import { funders, getEvents, getShow, getShows, renderMarkdown } from "../../../../lib/content.js";
-import { dict, onlyIn } from "../../../../lib/i18n.js";
+import { dict, paths } from "../../../../lib/i18n.js";
 import { localNow } from "../../../../lib/time.js";
 import s from "./show.module.css";
 
 export const dynamicParams = false; // only pages that exist at build time
 
-export const showParams = () => getShows("sl").map((show) => ({ slug: show.slug }));
-export const generateStaticParams = onlyIn("en", showParams());
+// Each show is built only under its own type's address (/sl/predstave/<slug>/, /en/workshops/<slug>/ ...).
+export const generateStaticParams = ({ params: { lang } }) =>
+  getShows(lang).map((show) => ({ section: paths[lang][show.type], slug: show.slug }));
 
 export async function generateMetadata({ params }) {
   const { lang, slug } = await params;
