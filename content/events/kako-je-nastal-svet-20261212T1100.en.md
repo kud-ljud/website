@@ -1,0 +1,3 @@
+---
+note: For schools
+---

@@ -1,0 +1,37 @@
+.cards {
+  list-style: none;
+  padding: 0;
+  margin: 1.4rem 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 2.2rem 1.6rem;
+}
+
+.cover {
+  margin-bottom: .8rem;
+}
+
+.coverLink {
+  display: block;
+}
+
+.coverLink:hover {
+  background: none;
+}
+
+.cover img {
+  border: 2px solid var(--ink);
+}
+
+.name {
+  font-family: var(--marker);
+  font-size: 1.5rem;
+  line-height: 1.15;
+  text-decoration: none;
+}
+
+.subtitle {
+  display: block;
+  font-family: var(--type);
+  font-size: .85rem;
+}

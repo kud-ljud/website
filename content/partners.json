@@ -1,0 +1,19 @@
+{
+  "funders": [
+    {
+      "name": "Mestna občina Ljubljana",
+      "logo": "/uploads/mol-logotip.jpg",
+      "url": ""
+    },
+    {
+      "name": "Ministrstvo za kulturo RS",
+      "logo": "",
+      "url": ""
+    },
+    {
+      "name": "Primer sponzorja",
+      "logo": "/uploads/primer-sponzor.svg",
+      "url": "https://example.com"
+    }
+  ]
+}

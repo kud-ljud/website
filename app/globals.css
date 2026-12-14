@@ -1,0 +1,88 @@
+/* Shared basics only. Anything specific to one component lives in that component's *.module.css file. */
+:root {
+  --ink: #111;
+  --paper: #fafaf8;
+  --slip: #ececea;
+  --tape: #fff;
+  /* Marker for headings, typewriter for small print (the --font-* variables come from next/font in the layout) */
+  --marker: var(--font-marker), cursive;
+  --type: var(--font-type), "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 18px/1.6 Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+.marker {
+  font-family: var(--marker);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 9vw, 3.8rem);
+  margin: 1.4rem 0;
+  transform: rotate(-1.2deg);
+}
+
+h2 {
+  font-size: 2rem;
+  margin: 2.4rem 0 .6rem;
+}
+
+.subtitle {
+  font-family: var(--type);
+  font-size: .95rem;
+  margin: .8rem 0;
+}
+
+.subtitle::before {
+  content: "~ ";
+}
+
+.subtitle::after {
+  content: " ~";
+}
+
+.pre {
+  white-space: pre-line;
+}
+
+/* White outlined panel; padding is set by whoever uses it */
+.box {
+  background: #fff;
+  border: 2px solid var(--ink);
+}
+
+@media (max-width: 560px) {
+  body {
+    font-size: 17px;
+  }
+}

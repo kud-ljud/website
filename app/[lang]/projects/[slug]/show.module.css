@@ -1,0 +1,213 @@
+/* ---- Page grid: title row on top, then photos + text on the left and the dates column on the right ---- */
+.show {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "photos" "main";
+}
+
+.hasDates {
+  grid-template-columns: minmax(0, 1fr) 340px;
+  column-gap: 2.8rem;
+  grid-template-areas: "head head" "photos dates" "main dates";
+}
+
+.head {
+  grid-area: head;
+}
+
+.photos {
+  grid-area: photos;
+  margin: 2.4rem 0 3.5rem;
+}
+
+.main {
+  grid-area: main;
+  min-width: 0;
+}
+
+/* ---- Right-hand column: stays in view while scrolling ---- */
+.datesCol {
+  grid-area: dates;
+  align-self: start;
+  position: sticky;
+  top: 1rem;
+  margin-top: 2.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.datesBox {
+  padding: 1rem 1.2rem 1.3rem;
+}
+
+.datesBox:empty {
+  display: none;
+}
+
+/* Registration: tear-off slip inside the dates box */
+.slip {
+  position: relative;
+  margin-top: 1.6rem;
+  padding: .8rem 1rem 1.8rem;
+  background: var(--slip);
+  border: 2px dashed var(--ink);
+}
+
+.slipTitle {
+  font-size: 1.4rem;
+}
+
+.slipText {
+  margin: 0;
+  font-family: var(--type);
+  font-size: .95rem;
+}
+
+.slip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  border-top: 2px dashed var(--ink);
+  background: repeating-linear-gradient(90deg, transparent 0 calc(33.33% - 2px), var(--ink) calc(33.33% - 2px) 33.33%);
+}
+
+/* ---- Main column ---- */
+.desc {
+  margin-bottom: 1.2rem;
+}
+
+.desc> :first-child {
+  margin-top: 0;
+}
+
+.desc> :last-child {
+  margin-bottom: 0;
+}
+
+/* Target group and price: label above value, at the top of the dates box */
+.facts {
+  margin: 0 0 1.2rem;
+  font-family: var(--type);
+  font-size: .95rem;
+}
+
+.fact {
+  border-bottom: 1px dotted var(--ink);
+  padding: .4rem 0;
+}
+
+.fact dt {
+  font-size: .75rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.fact dd {
+  margin: 0;
+}
+
+/* Links and PDFs: black label tape that turns white on hover, each at a slight angle */
+.links {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+  font-family: var(--marker);
+  font-size: 1.1rem;
+}
+
+.link {
+  display: inline-block;
+  background: var(--ink);
+  color: #fff;
+  border: 2px solid var(--ink);
+  padding: .25rem .8rem;
+  text-decoration: none;
+}
+
+.links li:nth-child(odd) .link {
+  transform: rotate(-1.2deg);
+}
+
+.links li:nth-child(even) .link {
+  transform: rotate(1deg);
+}
+
+.link:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+/* Contributors: one outlined label per person, role in lower case */
+.people {
+  margin-top: 2.6rem;
+  font-family: var(--type);
+  font-size: .85rem;
+}
+
+.labels {
+  margin: .6rem 0 0;
+}
+
+.label {
+  display: inline-block;
+  background: var(--tape);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  font-family: var(--type);
+  font-size: .8rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: .15rem .6rem;
+  margin: 0 .4rem .4rem 0;
+}
+
+.role {
+  text-transform: lowercase;
+}
+
+.funders {
+  margin-top: 2rem;
+  border-top: 2px solid var(--ink);
+  padding-top: .8rem;
+  font-family: var(--type);
+  font-size: .85rem;
+}
+
+.funders ul {
+  list-style: none;
+  padding: 0;
+  margin: .5rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  align-items: center;
+}
+
+.funders img {
+  max-height: 44px;
+  width: auto;
+}
+
+.funders a:hover {
+  background: none;
+}
+
+/* On a phone: one column, dates right under the title */
+@media (max-width: 760px) {
+  .hasDates {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "dates" "photos" "main";
+  }
+
+  .datesCol {
+    position: static;
+    margin-top: 0;
+  }
+}

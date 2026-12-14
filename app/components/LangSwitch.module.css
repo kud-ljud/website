@@ -1,0 +1,13 @@
+.lang {
+  margin-left: 1.4rem;
+  letter-spacing: .08em;
+}
+
+.lang > * + * {
+  margin-left: .6rem;
+}
+
+.current {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

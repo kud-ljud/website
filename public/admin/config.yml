@@ -1,0 +1,117 @@
+backend:
+  name: github
+  repo: OWNER/kud-ljud # TODO: replace OWNER with the GitHub user/org that holds this repo
+  branch: main
+  # base_url: https://YOUR-AUTH-WORKER.workers.dev # TODO: see README "Logging in" (OAuth proxy)
+
+media_folder: public/uploads
+public_folder: /uploads
+
+# Slovenian is required, English is optional: anything left empty in English shows the Slovenian text.
+# Entries are saved as <slug>.sl.md and <slug>.en.md. Fields without "i18n: true" are only entered once (in Slovenian).
+i18n:
+  structure: multiple_files
+  locales: [sl, en]
+  default_locale: sl
+
+collections:
+  - name: shows
+    label: Projekti in predstave
+    label_singular: Projekt
+    folder: content/shows
+    create: true
+    extension: md
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: [title]
+    i18n: true
+    fields:
+      - { label: Naslov, name: title, widget: string, i18n: true }
+      - { label: Podnaslov, name: subtitle, widget: string, required: false, i18n: true }
+      - { label: Glavna fotografija, name: cover, widget: image, required: false }
+      - { label: Dodatne fotografije, name: gallery, widget: image, multiple: true, required: false, hint: "Skupaj z glavno fotografijo se prikažejo v vrtiljaku s puščicama." }
+      - { label: Opis, name: body, widget: markdown, i18n: true }
+      - label: Sodelujoči (mentorji / ustvarjalci)
+        name: people
+        widget: list
+        required: false
+        i18n: true
+        summary: "{{fields.name}} – {{fields.role}}"
+        fields:
+          - { label: Ime, name: name, widget: string }
+          - { label: Vloga, name: role, widget: string, hint: "npr. mentor, ustvarjalec, igralec" }
+      - { label: Ciljna skupina, name: target_group, widget: string, required: false, i18n: true }
+      - { label: Brezplačen dogodek, name: free, widget: boolean, default: false }
+      - { label: Cena, name: price, widget: string, required: false, i18n: true, hint: "Izpolnite, če dogodek ni brezplačen. npr. 8 € / 5 € za dijake" }
+      - { label: Prijava / rezervacija, name: registration, widget: text, required: false, i18n: true, hint: "npr. e-pošta, telefon ali 'prijave niso potrebne'" }
+      - label: Financerji
+        name: funders
+        widget: relation
+        collection: settings
+        file: funders
+        search_fields: ["funders.*.name"]
+        value_field: "funders.*.name"
+        display_fields: ["funders.*.name"]
+        multiple: true
+        required: false
+      - label: Povezave (YouTube, Facebook dogodek ...)
+        name: links
+        widget: list
+        required: false
+        i18n: true
+        summary: "{{fields.label}}"
+        fields:
+          - { label: Besedilo povezave, name: label, widget: string, hint: "npr. Video na YouTube" }
+          - { label: Naslov (URL), name: url, widget: string }
+      - { label: PDF "Več o predstavi", name: pdf_more, widget: file, required: false, i18n: true }
+      - { label: PDF tehnični rider, name: pdf_rider, widget: file, required: false, i18n: true }
+
+  - name: events
+    label: Koledar
+    label_singular: Izvedba
+    folder: content/events
+    create: true
+    extension: md
+    slug: "{{fields.show}}-{{fields.start}}"
+    summary: "{{start}} – {{show}}"
+    sortable_fields:
+      fields: [start]
+      default: { field: start, direction: Descending }
+    i18n: true
+    fields:
+      - label: Projekt / predstava
+        name: show
+        widget: relation
+        collection: shows
+        search_fields: [title]
+        value_field: "{{slug}}"
+        display_fields: [title]
+      - { label: Datum in ura, name: start, widget: datetime, format: "YYYY-MM-DDTHH:mm", date_format: "DD. MM. YYYY", time_format: "HH:mm", picker_utc: false, hint: "Lokalni čas na prizorišču (v tujini vpišite tamkajšnji čas)." }
+      - { label: Prizorišče, name: location, widget: string, required: false }
+      - { label: Opomba, name: note, widget: string, required: false, i18n: true, hint: "npr. ponovitev, premiera, razprodano" }
+
+  - name: settings
+    label: Financerji in kontakt
+    files:
+      - label: Financerji (logotipi)
+        name: funders
+        file: content/partners.json
+        fields:
+          - label: Financerji
+            name: funders
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Ime, name: name, widget: string }
+              - { label: Logotip, name: logo, widget: image, required: false }
+              - { label: Spletna stran, name: url, widget: string, required: false }
+      - label: Kontaktni podatki
+        name: site
+        file: content/site.json
+        fields:
+          - { label: Kratko ime, name: name, widget: string }
+          - { label: Polno ime društva, name: fullName, widget: string }
+          - { label: Naslov, name: address, widget: text }
+          - { label: Telefon, name: phone, widget: string }
+          - { label: E-pošta, name: email, widget: string }
+          - { label: Facebook, name: facebook, widget: string, required: false }
